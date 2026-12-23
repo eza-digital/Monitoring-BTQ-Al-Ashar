@@ -16379,7 +16379,8 @@ document.addEventListener('DOMContentLoaded', function() {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
   else start();
 })();
-</script>\n<script>
+</script>
+<script>
 // PWA: registrasi service worker hanya untuk shell aplikasi; API dan data pengguna tidak dicache.
 (function () {
   if (!('serviceWorker' in navigator)) return;
