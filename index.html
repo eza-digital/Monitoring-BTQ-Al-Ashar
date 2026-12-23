@@ -4,7 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Monitoring BTQ - SDS Islam Al 'Ashar</title>
+  <title>BTQ Al 'Ashar</title>
+  <meta name="theme-color" content="#0f766e">
+  <meta name="description" content="Aplikasi Monitoring BTQ Al 'Ashar">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
 
   <script src="https://cdn.tailwindcss.com"></script>
 
@@ -16373,6 +16378,15 @@ document.addEventListener('DOMContentLoaded', function() {
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
   else start();
+})();
+</script>\n<script>
+// PWA: registrasi service worker hanya untuk shell aplikasi; API dan data pengguna tidak dicache.
+(function () {
+  if (!('serviceWorker' in navigator)) return;
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./service-worker.js', { scope: './' })
+      .catch(function (error) { console.warn('PWA service worker gagal didaftarkan:', error); });
+  }, { once: true });
 })();
 </script>
 </body>
